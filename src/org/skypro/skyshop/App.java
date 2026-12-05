@@ -11,17 +11,18 @@ import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.searchable.Searchable;
 
 import java.util.List;
+import java.util.Map;
 
 
 public class App {
     //Метод удобного вывода поиска
-    public static void printSearchResult(List<Searchable> results) {
+    public static void printSearchResult(Map<String,Searchable> results) {
         if(results.isEmpty()){
             System.out.println("Ничего не найдено");
             return;
 
         }
-        for(Searchable c : results){
+        for(Searchable c : results.values()){
             System.out.println(c.getStringRepresentation());
         }
 
@@ -45,7 +46,7 @@ public class App {
         engine.add(bread1);
 
 
-        //Java Collections Framework: List Домашнее задание
+        //Java Collections Framework: Map Домашнее задание
         System.out.println();
         System.out.println();
         System.out.println();
@@ -62,8 +63,8 @@ public class App {
         System.out.println();
         basket.printBasket();
         System.out.println();
-        //Переменная для хранения удаленных продуктов(регистр не учитывается)
-        List<Product> removed = basket.removeProductsByName("яБлоко");
+
+        List<Product> removed = basket.removeProductsByName("Хлеб");
 
         for(Product c : removed){
             System.out.println("Удалён продукт :"+c);
@@ -149,7 +150,7 @@ public class App {
         System.out.println("Стоимость корзины: " + basket.getTotalPrice());
 
         // 6. Поиск товара, который есть
-        System.out.println("Есть 'хлеб': " + basket.containsProduct("ХлЕб"));
+        System.out.println("Есть 'Яблоко': " + basket.containsProduct("Яблоко"));
 
         // 7. Поиск товара, которого нет
         System.out.println("Есть 'Сок': " + basket.containsProduct("Сок"));
@@ -165,10 +166,10 @@ public class App {
         System.out.println("Стоимость пустой корзины: " + basket.getTotalPrice());
 
         // 11. Поиск в пустой корзине
-        System.out.println("Есть 'хлеб': " + basket.containsProduct("хлеб"));
+        System.out.println("Есть 'хлеб': " + basket.containsProduct("Хлеб"));
 
         //Поиск результатов без учета регистра
-        printSearchResult(engine.search("МОЛоко"));
+        printSearchResult(engine.search("о"));
 
         printSearchResult(engine.search("оскар"));
 

@@ -4,6 +4,8 @@ import org.skypro.skyshop.searchable.Searchable;
 
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 public class SearchEngine {
     private final List <Searchable> searchables = new LinkedList<>();
@@ -15,17 +17,16 @@ public class SearchEngine {
 
     }
 
-    public List<Searchable> search(String query) {
-        List<Searchable> result = new LinkedList<>();
-        for(Searchable c : searchables){
-            if(c.searchText().toLowerCase().contains(query.toLowerCase())){
-                result.add(c);
+    public Map<String,Searchable> search(String query) {
+        Map<String,Searchable> result = new TreeMap<>();
+        for(Searchable p : searchables ){
+            if(p.searchText().toLowerCase().contains(query.toLowerCase())){
+                result.put(p.searchName(),p);
             }
         }
+        return  result;
 
-        return result;
     }
-
     public int countOccurrences(String text, String sub) {
         int count = 0;
         int index = 0;
