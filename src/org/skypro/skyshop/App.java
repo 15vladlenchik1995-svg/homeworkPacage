@@ -12,17 +12,18 @@ import org.skypro.skyshop.searchable.Searchable;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 
 public class App {
     //Метод удобного вывода поиска
-    public static void printSearchResult(Map<String,Searchable> results) {
+    public static void printSearchResult(Set<Searchable> results) {
         if(results.isEmpty()){
             System.out.println("Ничего не найдено");
             return;
 
         }
-        for(Searchable c : results.values()){
+        for(Searchable c : results){
             System.out.println(c.getStringRepresentation());
         }
 
@@ -58,7 +59,7 @@ public class App {
         basket.addProduct(apple1);
         basket.addProduct(bread1);
 
-        System.out.println("Java Collections Framework: List Домашнее задание :");
+        System.out.println("Java Collections Framework: Set Домашнее задание :");
         System.out.println("Корзина до удаления продуктов :");
         System.out.println();
         basket.printBasket();
@@ -197,6 +198,11 @@ public class App {
         } catch (BestResultNotFound e) {
             System.out.println("Ошибка :"+e.getMessage());
         }
+
+        System.out.println("=== Сортировка результатов поиска ===");
+        printSearchResult(engine.search("о"));
+        System.out.println("///////////////////////////////");
+        printSearchResult(engine.search("а"));
 
 
 
