@@ -1,14 +1,13 @@
 package org.skypro.skyshop.search;
 
 import org.skypro.skyshop.searchable.Searchable;
+import java.util.Set;
+import java.util.HashSet;
 
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
+import java.util.*;
 
 public class SearchEngine {
-    private final List <Searchable> searchables = new LinkedList<>();
+    private final Set <Searchable> searchables = new HashSet<>();
 
 
 
@@ -17,11 +16,11 @@ public class SearchEngine {
 
     }
 
-    public Map<String,Searchable> search(String query) {
-        Map<String,Searchable> result = new TreeMap<>();
+    public Set<Searchable> search(String query) {
+        Set<Searchable> result = new TreeSet<>(new SearchResultComparator());
         for(Searchable p : searchables ){
             if(p.searchText().toLowerCase().contains(query.toLowerCase())){
-                result.put(p.searchName(),p);
+                result.add(p);
             }
         }
         return  result;
