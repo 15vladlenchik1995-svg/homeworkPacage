@@ -13,14 +13,10 @@ public class ProductBasket {
 
     }
     public int getTotalPrice(){
-        int sum = 0;
-        for (List<Product> list : products.values()){
-            for (Product p : list){
-                sum += p.getPrice();
-            }
-
-        }
-        return sum;
+        return products.values().stream()
+                .flatMap(Collection :: stream)
+                .mapToInt(Product :: getPrice)
+                .sum();
     }
 
 
@@ -28,27 +24,24 @@ public class ProductBasket {
       return products.containsKey(name);
                 }
 
-                public void printBasket() {
-                    boolean hasProducts = false;
-                    int specialCount = 0;
-                    for (List<Product> list : products.values()){
-                        for (Product t : list){
-                            System.out.println(t);
-                            hasProducts = true;
-                            if (t.isSpecial()){
-                                specialCount++;
-                            }
 
-                        }
-                    }
-                    if (!hasProducts){
-                        System.out.println("В корзине пусто");
+    public void printBasket() {
+        if (products.isEmpty()) {
+            System.out.println("В корзине пусто");
+            return;
+        }
+        products.values().stream()
+                .flatMap(Collection::stream)
+                .forEach(System.out::println);
+        System.out.println("Итого :" + getTotalPrice());
+        System.out.println("Специальных товаров :" + getSpecialCount() + " штук");
+    }
 
-                    }
-                    else {
-                        System.out.println("Итого :"+getTotalPrice());
-                        System.out.println("Специальных товаров :"+ specialCount+" штук");
-                    }
+    private long getSpecialCount() {
+        return products.values().stream()
+                .flatMap(Collection::stream)
+                .filter(Product::isSpecial)
+                .count();
     }
 
     public void clearBasket() {

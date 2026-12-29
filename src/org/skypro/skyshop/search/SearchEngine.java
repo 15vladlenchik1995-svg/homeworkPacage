@@ -1,4 +1,5 @@
 package org.skypro.skyshop.search;
+import java.util.stream.Collectors;
 
 import org.skypro.skyshop.searchable.Searchable;
 import java.util.Set;
@@ -17,13 +18,9 @@ public class SearchEngine {
     }
 
     public Set<Searchable> search(String query) {
-        Set<Searchable> result = new TreeSet<>(new SearchResultComparator());
-        for(Searchable p : searchables ){
-            if(p.searchText().toLowerCase().contains(query.toLowerCase())){
-                result.add(p);
-            }
-        }
-        return  result;
+       return searchables.stream()
+               .filter(p->p.searchText().toLowerCase().contains(query.toLowerCase()))
+               .collect(Collectors.toCollection(()-> new TreeSet<>(new SearchResultComparator())));
 
     }
     public int countOccurrences(String text, String sub) {
